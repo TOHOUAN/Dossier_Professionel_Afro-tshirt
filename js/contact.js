@@ -2,8 +2,8 @@
 
 const contactTitles = new Map([
     ["general", "Contactez-nous"],
-    ["projet-textile", "Parlez-nous de votre projet textile"],
-    ["affiliation", "Rejoindre le réseau Afro T-Shirt"]
+    ["projet-textile", "Demande de projet textile"],
+    ["affiliation", "Candidature à l’affiliation"]
 ]);
 const requestedPath = new URLSearchParams(window.location.search).get("objet");
 const selectedPath = contactTitles.has(requestedPath) ? requestedPath : "general";
@@ -38,6 +38,15 @@ function validateContactField(field) {
     return !message;
 }
 
+// Point d’intégration de la future API après validation des champs.
+function confirmContactDemo(form) {
+    const status = form.querySelector("[role=status]");
+    status.textContent = form.dataset.contactPath === "general"
+        ? "Validation réussie. Aucun message n’a été envoyé."
+        : "Validation réussie. Aucune candidature ni demande n’a été transmise.";
+    status.dataset.validated = "true";
+}
+
 function initializeContactForm(form, active) {
     form.hidden = !active;
     form.querySelector("fieldset").disabled = !active;
@@ -49,6 +58,7 @@ function initializeContactForm(form, active) {
         ["input", "change"].forEach((eventName) => {
             field.addEventListener(eventName, () => {
                 status.textContent = "";
+                delete status.dataset.validated;
                 if (field.hasAttribute("aria-invalid")) {
                     validateContactField(field);
                 }
@@ -61,11 +71,12 @@ function initializeContactForm(form, active) {
         if (form.hidden) return;
         const invalidFields = fields.filter((field) => !validateContactField(field));
         if (invalidFields.length) {
+            delete status.dataset.validated;
             status.textContent = "Veuillez corriger les champs indiqués. Aucun message n'est envoyé.";
             invalidFields[0].focus();
             return;
         }
-        status.textContent = "Les champs sont valides. Formulaire de démonstration : aucun message n'est envoyé.";
+        confirmContactDemo(form);
     });
 
     // Les erreurs associées aux champs remplacent les bulles de validation natives.

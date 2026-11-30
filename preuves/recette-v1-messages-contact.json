@@ -1,0 +1,399 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "name": "general à 375px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "general à 375px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · URL facultative invalide refusée",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 375px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · quantité renseignée non positive refusée",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 375px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "general à 768px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · URL facultative invalide refusée",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 768px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · quantité renseignée non positive refusée",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 768px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "general à 1440px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · URL facultative invalide refusée",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "affiliation à 1440px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · lien et objet",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · titre, formulaire et champs requis",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · labels, champs masqués et largeur",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · erreurs annoncées et premier champ ciblé",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · Tab vers email avec focus visible",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · email invalide refusé",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · quantité renseignée non positive refusée",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · validation visible avec les seuls champs requis",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · aucun changement dans les stockages",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · aucune requête pendant validation",
+      "passed": true
+    },
+    {
+      "name": "projet-textile à 1440px · édition efface la confirmation",
+      "passed": true
+    },
+    {
+      "name": "Objet inconnu · repli vers le formulaire général",
+      "passed": true
+    },
+    {
+      "name": "Aucune erreur console pendant la recette Contact",
+      "passed": true
+    }
+  ],
+  "validationRequests": [],
+  "consoleErrors": []
+}

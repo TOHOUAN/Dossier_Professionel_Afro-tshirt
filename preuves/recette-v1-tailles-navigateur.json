@@ -1,0 +1,122 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "name": "Ajout au clavier sans taille refusé et focus déplacé",
+      "passed": true
+    },
+    {
+      "name": "Tabulation du sélecteur vers Ajouter au panier",
+      "passed": true
+    },
+    {
+      "name": "Deux ajouts en M et un en XL, total 105 €",
+      "passed": true
+    },
+    {
+      "name": "Fiche elephants · six tailles proposées sans choix initial",
+      "passed": true
+    },
+    {
+      "name": "Fiche lions · six tailles proposées sans choix initial",
+      "passed": true
+    },
+    {
+      "name": "Fiche leopards · six tailles proposées sans choix initial",
+      "passed": true
+    },
+    {
+      "name": "Fiche ya-foye · six tailles proposées sans choix initial",
+      "passed": true
+    },
+    {
+      "name": "Deux lignes et quantités restaurées après rechargement",
+      "passed": true
+    },
+    {
+      "name": "Récapitulatif fictif par taille",
+      "passed": true
+    },
+    {
+      "name": "Bilan fictif par taille et panier vidé",
+      "passed": true
+    },
+    {
+      "name": "Aucune requête pendant la simulation",
+      "passed": true
+    },
+    {
+      "name": "375px · six filtres Taille et aucun débordement",
+      "passed": true
+    },
+    {
+      "name": "375px · Collection, Genre et deux tailles combinés",
+      "passed": true
+    },
+    {
+      "name": "375px · tri décroissant combiné",
+      "passed": true
+    },
+    {
+      "name": "375px · réinitialisation des trois groupes et tri conservé",
+      "passed": true
+    },
+    {
+      "name": "768px · six filtres Taille et aucun débordement",
+      "passed": true
+    },
+    {
+      "name": "768px · Collection, Genre et deux tailles combinés",
+      "passed": true
+    },
+    {
+      "name": "768px · tri décroissant combiné",
+      "passed": true
+    },
+    {
+      "name": "768px · réinitialisation des trois groupes et tri conservé",
+      "passed": true
+    },
+    {
+      "name": "1440px · six filtres Taille et aucun débordement",
+      "passed": true
+    },
+    {
+      "name": "1440px · Collection, Genre et deux tailles combinés",
+      "passed": true
+    },
+    {
+      "name": "1440px · tri décroissant combiné",
+      "passed": true
+    },
+    {
+      "name": "1440px · réinitialisation des trois groupes et tri conservé",
+      "passed": true
+    },
+    {
+      "name": "Jeu de données isolé · onlyM",
+      "passed": true
+    },
+    {
+      "name": "Jeu de données isolé · or",
+      "passed": true
+    },
+    {
+      "name": "Jeu de données isolé · and",
+      "passed": true
+    },
+    {
+      "name": "Jeu de données isolé · onlyXL",
+      "passed": true
+    },
+    {
+      "name": "Jeu de données isolé · empty",
+      "passed": true
+    },
+    {
+      "name": "Aucune erreur bloquante dans la console",
+      "passed": true
+    }
+  ],
+  "consoleErrors": []
+}

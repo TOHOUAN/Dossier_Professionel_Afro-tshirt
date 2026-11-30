@@ -84,8 +84,30 @@
                         <h1 id="produit-title">Fiche produit</h1>
                         <p class="produit-price" id="produit-price" hidden></p>
                         <div class="produit-description" id="produit-description" hidden></div>
-                        <div class="produit-specifications" id="produit-specifications" hidden></div>
-                        <p class="produit-notice" id="produit-notice">Chargement de la fiche…</p>
+                        <div id="produit-options" class="produit-options" hidden>
+                            <fieldset aria-describedby="produit-size-error">
+                                <legend>Taille</legend>
+                                <div id="produit-size-options" class="produit-sizes"></div>
+                                <p class="contact-error" id="produit-size-error" hidden></p>
+                            </fieldset>
+                            <div class="produit-quantity">
+                                <label for="produit-quantity">Quantité</label>
+                                <input id="produit-quantity" type="number" min="1" step="1" value="1" required aria-describedby="produit-quantity-error">
+                                <p class="contact-error" id="produit-quantity-error" hidden></p>
+                            </div>
+                            <button class="btn btn-dark produit-add" type="button">Ajouter au panier</button>
+                        </div>
+                        <div id="produit-details" class="produit-details" hidden>
+                            <details open>
+                                <summary>Détails du produit</summary>
+                                <dl id="produit-specifications"></dl>
+                            </details>
+                            <details>
+                                <summary>Livraison</summary>
+                                <p>Les modalités, délais et frais de livraison restent à confirmer.</p>
+                            </details>
+                        </div>
+                        <p class="produit-notice" id="produit-notice" hidden></p>
                         <a class="btn btn-dark produit-back" href="boutique.html">Retour à la boutique</a>
                         <noscript><p>Activez JavaScript pour consulter les informations du produit.</p></noscript>
                     </section>

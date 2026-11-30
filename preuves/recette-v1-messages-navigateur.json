@@ -1,0 +1,75 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "name": "Panier vide et ancien indicateur ignoré",
+      "passed": true
+    },
+    {
+      "name": "boutique.html · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "contact.html · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "contact.html?objet=affiliation · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "contact.html?objet=projet-textile · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "index.html · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "a-propos.html · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "nous-rejoindre.html · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "produit.html?id=elephants · aucun avis injecté",
+      "passed": true
+    },
+    {
+      "name": "Avis unique dans le panier après migration sur Boutique",
+      "passed": true
+    },
+    {
+      "name": "Deux lignes valides préservées et total de 135 €",
+      "passed": true
+    },
+    {
+      "name": "Aucun avis après rechargement panier et total préservé",
+      "passed": true
+    },
+    {
+      "name": "Migration directement sur le panier · avis et panier vide",
+      "passed": true
+    },
+    {
+      "name": "Aucun avis lors du retour au panier",
+      "passed": true
+    },
+    {
+      "name": "Confirmation d’ajout conservée",
+      "passed": true
+    },
+    {
+      "name": "Bilan transparent sur la commande, le paiement et l’email",
+      "passed": true
+    },
+    {
+      "name": "Aucune erreur bloquante dans la console",
+      "passed": true
+    }
+  ],
+  "blockingErrors": [],
+  "nonBlockingMessages": []
+}

@@ -3,8 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Panier de démonstration | Afro T-Shirt</title>
-        <meta name="description" content="Gérez votre panier local Afro T-Shirt et testez une simulation de commande sans paiement.">
+        <title>Panier | Afro T-Shirt</title>
+        <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+        <meta name="description" content="Consultez votre panier Afro T-Shirt et vérifiez le récapitulatif de votre simulation de commande.">
         <link rel="stylesheet" href="style.css">
         <script src="js/produits-data.js" defer></script>
         <script src="js/panier.js" defer></script>
@@ -68,35 +69,93 @@
         <main class="panier-main" id="contenu" tabindex="-1">
             <div class="container">
                 <h1>Votre panier</h1>
-                <p class="panier-demo">Démonstration fictive : aucune commande réelle, aucun paiement et aucun envoi de données personnelles. Le paiement est réservé à la V2.</p>
+                <p class="panier-demo">Ce parcours simule une commande. Aucune commande réelle, aucun paiement et aucun email ne seront effectués.</p>
                 <noscript><p>Activez JavaScript pour gérer le panier et tester la simulation.</p></noscript>
-                <p id="panier-empty" hidden>Votre panier est vide.</p>
-                <p class="panier-help">Quantités de 1 à 99 par modèle : limite technique de démonstration, sans indication de stock.</p>
-                <div class="panier-layout">
-                    <section aria-label="Articles du panier" id="panier-items"></section>
-                    <aside class="panier-summary" aria-labelledby="panier-summary-title">
-                        <h2 id="panier-summary-title">Récapitulatif</h2>
-                        <p><span id="panier-count">0</span> article(s)</p>
-                        <p>Total des articles : <strong id="panier-total">0 €</strong></p>
-                        <p>Aucun paiement, frais de livraison ou taxe supplémentaire ne sont calculés dans cette simulation.</p>
-                        <button class="btn btn-dark" id="panier-start" type="button" disabled>Simuler la commande</button>
-                        <button class="panier-link-button" id="panier-clear" type="button" disabled>Vider le panier</button>
-                    </aside>
+                <ol class="panier-steps" id="panier-steps" aria-label="Étapes de la simulation" hidden>
+                    <li aria-current="step">Panier</li>
+                    <li>Informations de livraison</li>
+                    <li>Vérification du récapitulatif</li>
+                    <li>Confirmation</li>
+                </ol>
+                <div id="panier-cart">
+                    <p id="panier-empty" hidden>Votre panier est vide.</p>
+                    <p class="panier-help">Vous pouvez ajouter jusqu’à 99 articles par modèle et par taille.</p>
+                    <div class="panier-layout">
+                        <section aria-label="Articles du panier" id="panier-items"></section>
+                        <aside class="panier-summary" aria-labelledby="panier-summary-title">
+                            <h2 id="panier-summary-title">Récapitulatif</h2>
+                            <p><span id="panier-count">0</span> article(s)</p>
+                            <p>Total des articles : <strong id="panier-total">0 €</strong></p>
+                            <p>Aucun paiement, frais de livraison ou taxe supplémentaire ne sont calculés dans cette simulation.</p>
+                            <button class="btn btn-dark" id="panier-start" type="button" disabled>Simuler la commande</button>
+                            <button class="panier-link-button" id="panier-clear" type="button" disabled>Vider le panier</button>
+                        </aside>
+                    </div>
                 </div>
+                <section class="panier-checkout" id="panier-delivery" aria-labelledby="panier-delivery-title" hidden>
+                    <h2 id="panier-delivery-title" tabindex="-1">Informations de livraison</h2>
+                    <p id="panier-delivery-help">Pour cette simulation, saisissez une adresse d’exemple. Les champs marqués * sont obligatoires.</p>
+                    <form id="panier-delivery-form" autocomplete="off" novalidate aria-describedby="panier-delivery-help">
+                        <div class="contact-field">
+                            <label for="delivery-last-name">Nom *</label>
+                            <input id="delivery-last-name" type="text" required aria-describedby="delivery-last-name-error">
+                            <p class="contact-error" id="delivery-last-name-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-first-name">Prénom *</label>
+                            <input id="delivery-first-name" type="text" required aria-describedby="delivery-first-name-error">
+                            <p class="contact-error" id="delivery-first-name-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-email">Email *</label>
+                            <input id="delivery-email" type="email" required aria-describedby="delivery-email-error">
+                            <p class="contact-error" id="delivery-email-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-address">Adresse *</label>
+                            <input id="delivery-address" type="text" required aria-describedby="delivery-address-error">
+                            <p class="contact-error" id="delivery-address-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-address-extra">Complément d’adresse (facultatif)</label>
+                            <input id="delivery-address-extra" type="text" aria-describedby="delivery-address-extra-error">
+                            <p class="contact-error" id="delivery-address-extra-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-postal-code">Code postal *</label>
+                            <input id="delivery-postal-code" type="text" required aria-describedby="delivery-postal-code-error">
+                            <p class="contact-error" id="delivery-postal-code-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-city">Ville *</label>
+                            <input id="delivery-city" type="text" required aria-describedby="delivery-city-error">
+                            <p class="contact-error" id="delivery-city-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="delivery-country">Pays *</label>
+                            <input id="delivery-country" type="text" required aria-describedby="delivery-country-error">
+                            <p class="contact-error" id="delivery-country-error" hidden></p>
+                        </div>
+                        <button class="btn btn-dark" type="submit">Vérifier le récapitulatif</button>
+                        <button class="panier-link-button" id="panier-back-cart" type="button">Retour au panier</button>
+                    </form>
+                </section>
                 <section class="panier-checkout" id="panier-checkout" aria-labelledby="panier-checkout-title" hidden>
                     <h2 id="panier-checkout-title" tabindex="-1">Vérifier la simulation</h2>
-                    <p>Aucune adresse, identité ou coordonnée bancaire n’est demandée. Cette étape ne déclenche aucune commande réelle.</p>
+                    <h3>Articles</h3>
                     <ul id="panier-preview"></ul>
-                    <p>Total fictif : <strong id="panier-preview-total"></strong></p>
-                    <button class="btn btn-dark" type="button" id="panier-confirm">Confirmer la simulation fictive</button>
-                    <button class="panier-link-button" type="button" id="panier-cancel">Annuler</button>
+                    <p>Total de la simulation : <strong id="panier-preview-total"></strong></p>
+                    <h3>Informations de livraison</h3>
+                    <dl id="panier-preview-delivery"></dl>
+                    <button class="btn btn-dark" type="button" id="panier-confirm">Confirmer la simulation</button>
+                    <button class="panier-link-button" type="button" id="panier-cancel">Modifier les informations de livraison</button>
                 </section>
                 <section class="panier-receipt" id="panier-receipt" aria-labelledby="panier-receipt-title" hidden>
                     <h2 id="panier-receipt-title" tabindex="-1">Simulation terminée — aucune commande réelle</h2>
-                    <p>Récapitulatif fictif conservé uniquement pendant l’affichage de cette page. Aucun débit, aucune réservation de stock, aucun email envoyé.</p>
+                    <p>Aucune commande réelle n’a été enregistrée, aucun paiement n’a été effectué et aucun email n’a été envoyé.</p>
                     <ul id="panier-receipt-items"></ul>
-                    <p>Total fictif : <strong id="panier-receipt-total"></strong></p>
-                    <p>Le panier de démonstration a été vidé.</p>
+                    <p>Total de la simulation : <strong id="panier-receipt-total"></strong></p>
+                    <p>Votre panier a été vidé.</p>
                 </section>
                 <a class="panier-back" href="boutique.html">Continuer dans la boutique</a>
             </div>

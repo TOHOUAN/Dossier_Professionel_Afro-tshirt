@@ -70,21 +70,32 @@
             <!-- Bannière -->
             <div class="boutique-hero">
                 <img src="image/hero_leopards.PNG" alt="Modèle portant un t-shirt noir Léopards au motif bleu et rouge." fetchpriority="high">
+                <div class="container boutique-hero-actions">
+                    <a class="btn btn-outline-light boutique-hero-cta" href="#nos-produits">Nos produits</a>
+                </div>
             </div>
 
             <!-- Catalogue -->
             <div class="container boutique-layout">
                 <aside class="boutique-sidebar" aria-labelledby="boutique-browse-title">
                     <h2 id="boutique-browse-title">Parcourir par</h2>
-                    <div class="boutique-categories">
-                        <button type="button" class="boutique-category" aria-pressed="true" data-boutique-all>Tous les produits</button>
-                        <button type="button" class="boutique-category" disabled aria-describedby="boutique-category-note">AFRO CITY</button>
-                        <button type="button" class="boutique-category" disabled aria-describedby="boutique-category-note">AFRO TRADITION &amp; CULTURE</button>
-                    </div>
-                    <p class="boutique-note" id="boutique-category-note">Filtres par catégorie à venir.</p>
+                    <fieldset id="boutique-collections">
+                        <legend>Collection</legend>
+                        <div class="boutique-filter-options"></div>
+                    </fieldset>
+                    <fieldset id="boutique-genres">
+                        <legend>Genre</legend>
+                        <div class="boutique-filter-options">
+                            <label hidden><input type="checkbox" value="Femme" disabled> Femme</label>
+                            <label hidden><input type="checkbox" value="Homme" disabled> Homme</label>
+                            <label hidden><input type="checkbox" value="Enfant" disabled> Enfant</label>
+                            <label hidden><input type="checkbox" value="Mixte" disabled> Mixte</label>
+                        </div>
+                    </fieldset>
+                    <button type="button" class="panier-link-button" id="boutique-reset" disabled>Réinitialiser les filtres</button>
                 </aside>
-                <section class="boutique-catalogue" aria-labelledby="boutique-title">
-                    <h1 id="boutique-title">Tous les produits</h1>
+                <section class="boutique-catalogue" aria-labelledby="nos-produits">
+                    <h1 id="nos-produits">Nos produits</h1>
                     <div class="boutique-toolbar">
                         <label for="boutique-sort">Trier par :</label>
                         <select id="boutique-sort">
@@ -93,8 +104,7 @@
                             <option value="descending">Prix décroissant</option>
                         </select>
                     </div>
-                    <p class="boutique-note" id="boutique-cart-note">Panier de démonstration : aucune transaction. Paiement prévu en V2.</p>
-                    <p class="boutique-sr-only" id="boutique-status" role="status"></p>
+                    <p class="boutique-note" id="boutique-status" role="status" aria-atomic="true"></p>
                     <div class="boutique-grid" id="boutique-products"></div>
                     <noscript><p>Activez JavaScript pour afficher les produits et utiliser le tri.</p></noscript>
                 </section>

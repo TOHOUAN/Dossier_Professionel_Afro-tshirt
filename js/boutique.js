@@ -1,9 +1,33 @@
 "use strict";
 
-const boutiqueProducts = produitsCatalogue;
+const collectionFilters = document.getElementById("boutique-collections");
+const genreFilters = document.getElementById("boutique-genres");
+const sortSelect = document.getElementById("boutique-sort");
+const resetFilters = document.getElementById("boutique-reset");
+const collections = [...new Set(produitsCatalogue.map((product) => product.collection).filter(Boolean))];
+const genres = new Set(produitsCatalogue.flatMap((product) => product.genres));
 
-function sortBoutiqueProducts(order) {
-    const products = [...boutiqueProducts];
+function appendCheckbox(group, value) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = value;
+    label.append(input, ` ${value}`);
+    group.querySelector(".boutique-filter-options").append(label);
+}
+
+collections.forEach((collection) => appendCheckbox(collectionFilters, collection));
+genreFilters.querySelectorAll("input").forEach((input) => {
+    const available = genres.has(input.value);
+    input.disabled = !available;
+    input.closest("label").hidden = !available;
+});
+
+function selectedValues(group) {
+    return [...group.querySelectorAll("input:checked:not(:disabled)")].map((input) => input.value);
+}
+
+function sortBoutiqueProducts(products, order) {
     if (order === "ascending") {
         products.sort((a, b) => a.price - b.price);
     } else if (order === "descending") {
@@ -12,10 +36,18 @@ function sortBoutiqueProducts(order) {
     return products;
 }
 
-function renderBoutiqueProducts(order) {
+function renderBoutiqueProducts() {
+    const activeCollections = selectedValues(collectionFilters);
+    const activeGenres = selectedValues(genreFilters);
+    const order = sortSelect.value;
+    const products = produitsCatalogue.filter((product) =>
+        (!activeCollections.length || activeCollections.includes(product.collection)) &&
+        (!activeGenres.length || product.genres.some((genre) => activeGenres.includes(genre)))
+    );
+    resetFilters.disabled = !activeCollections.length && !activeGenres.length;
     const grid = document.getElementById("boutique-products");
     const formatPrice = (price) => `${price} €`;
-    const cards = sortBoutiqueProducts(order).map((product) => {
+    const cards = sortBoutiqueProducts(products, order).map((product) => {
         const card = document.createElement("article");
         card.className = "boutique-card";
         const productUrl = `produit.html?id=${encodeURIComponent(product.id)}`;
@@ -52,25 +84,29 @@ function renderBoutiqueProducts(order) {
         const currentPrice = document.createElement("span");
         currentPrice.textContent = formatPrice(product.price);
         price.append(currentPrice);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "boutique-add";
-        button.textContent = "Ajouter au panier";
-        button.setAttribute("aria-label", `Ajouter au panier : ${product.name}`);
-        button.addEventListener("click", () => AfroCart.add(product.id));
-        button.setAttribute("aria-describedby", "boutique-cart-note");
-        card.append(imageLink, title, price, button);
+        const link = document.createElement("a");
+        link.href = productUrl;
+        link.className = "boutique-add";
+        link.textContent = "Voir le produit";
+        link.setAttribute("aria-label", `Voir le produit : ${product.name}`);
+        card.append(imageLink, title, price, link);
         return card;
     });
     grid.replaceChildren(...cards);
-    const labels = { initial: "ordre initial", ascending: "prix croissant", descending: "prix décroissant" };
-    document.getElementById("boutique-status").textContent = `${boutiqueProducts.length} produits affichés, ${labels[order] || labels.initial}.`;
+    document.getElementById("boutique-status").textContent = products.length
+        ? `${products.length} produit${products.length > 1 ? "s" : ""}`
+        : "0 produit. Aucun produit ne correspond aux filtres.";
 }
 
-renderBoutiqueProducts("initial");
-document.getElementById("boutique-sort").addEventListener("change", (event) => {
-    renderBoutiqueProducts(event.target.value);
-});
-document.querySelector("[data-boutique-all]").addEventListener("click", () => {
-    renderBoutiqueProducts(document.getElementById("boutique-sort").value);
+renderBoutiqueProducts();
+sortSelect.addEventListener("change", renderBoutiqueProducts);
+collectionFilters.addEventListener("change", renderBoutiqueProducts);
+genreFilters.addEventListener("change", renderBoutiqueProducts);
+resetFilters.addEventListener("click", () => {
+    const firstFilter = document.querySelector(".boutique-filter-options input:checked:not(:disabled)");
+    document.querySelectorAll(".boutique-filter-options input:checked").forEach((input) => {
+        input.checked = false;
+    });
+    renderBoutiqueProducts();
+    firstFilter?.focus();
 });

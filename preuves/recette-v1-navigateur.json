@@ -1,0 +1,151 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "name": "CTA partenaire dans la section attendue",
+      "passed": true
+    },
+    {
+      "name": "CTA partenaire atteint la section affiliation",
+      "passed": true
+    },
+    {
+      "name": "Menu mobile ouvert au clavier",
+      "passed": true
+    },
+    {
+      "name": "Tab atteint un lien du menu",
+      "passed": true
+    },
+    {
+      "name": "Échap ferme le menu et rend le focus",
+      "passed": true
+    },
+    {
+      "name": "CTA mission atteint le titre",
+      "passed": true
+    },
+    {
+      "name": "Survol footer beige, transition de 250 ms",
+      "passed": true
+    },
+    {
+      "name": "Focus clavier footer visible avec contour",
+      "passed": true
+    },
+    {
+      "name": "Ancre catalogue visible après activation",
+      "passed": true
+    },
+    {
+      "name": "Filtres honnêtes et quatre produits",
+      "passed": true
+    },
+    {
+      "name": "Ajout boutique au clavier, message, compteur et animation",
+      "passed": true
+    },
+    {
+      "name": "Lien panier suivant dans l’ordre de tabulation",
+      "passed": true
+    },
+    {
+      "name": "Animation neutralisée en mode mouvement réduit",
+      "passed": true
+    },
+    {
+      "name": "Limite technique sans faux succès ni lien résiduel",
+      "passed": true
+    },
+    {
+      "name": "Fiche elephants avec titre, tarif, image et trois liens",
+      "passed": true
+    },
+    {
+      "name": "Fiche lions avec titre, tarif, image et trois liens",
+      "passed": true
+    },
+    {
+      "name": "Fiche leopards avec titre, tarif, image et trois liens",
+      "passed": true
+    },
+    {
+      "name": "Fiche ya-foye avec titre, tarif, image et trois liens",
+      "passed": true
+    },
+    {
+      "name": "Ajout depuis fiche et total de 115 €",
+      "passed": true
+    },
+    {
+      "name": "Fiche de repli sans identifiant",
+      "passed": true
+    },
+    {
+      "name": "Fiche de repli ?id=inconnu",
+      "passed": true
+    },
+    {
+      "name": "Fiche de repli ?id=monument-dkr",
+      "passed": true
+    },
+    {
+      "name": "Persistance panier et total après navigation",
+      "passed": true
+    },
+    {
+      "name": "Persistance panier après rechargement",
+      "passed": true
+    },
+    {
+      "name": "Saisie de livraison effacée après rechargement",
+      "passed": true
+    },
+    {
+      "name": "Tab entre dans le formulaire après le titre",
+      "passed": true
+    },
+    {
+      "name": "Entrée ouvre le récapitulatif et conserve 115 €",
+      "passed": true
+    },
+    {
+      "name": "Confirmation fictive au clavier et panier vide",
+      "passed": true
+    },
+    {
+      "name": "Aucune requête initiée pendant le parcours de livraison et confirmation",
+      "passed": true
+    },
+    {
+      "name": "Métadonnées fictives en mémoire orCollection",
+      "passed": true
+    },
+    {
+      "name": "Métadonnées fictives en mémoire andGroups",
+      "passed": true
+    },
+    {
+      "name": "Métadonnées fictives en mémoire orGenre",
+      "passed": true
+    },
+    {
+      "name": "Métadonnées fictives en mémoire sortFilter",
+      "passed": true
+    },
+    {
+      "name": "Métadonnées fictives en mémoire empty",
+      "passed": true
+    },
+    {
+      "name": "Métadonnées fictives en mémoire reset",
+      "passed": true
+    },
+    {
+      "name": "Aucune exception JavaScript ni erreur console recensée",
+      "passed": true
+    }
+  ],
+  "consoleErrors": [],
+  "checkoutRequests": []
+}

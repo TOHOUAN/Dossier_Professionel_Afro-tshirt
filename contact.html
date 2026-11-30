@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Contact | Afro T-Shirt</title>
+        <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
         <meta name="description" content="Contactez Afro Tshirt pour vos questions, partenariats, projets textiles et demandes d’affiliation.">
         <link rel="stylesheet" href="style.css">
         <script src="js/produits-data.js" defer></script>
@@ -70,7 +71,6 @@
             <div class="container contact-layout">
                 <section class="contact-intro" aria-labelledby="contact-title">
                     <h1 id="contact-title">Contactez-nous</h1>
-                    <p>Pour toute question ou partenariat, écrivez-nous. Nous sommes à votre écoute.</p>
                 </section>
 
                 <!-- Formulaires par parcours -->
@@ -104,8 +104,8 @@
                             <textarea id="contact-general-message" name="message" aria-describedby="contact-general-message-error" data-required="true" required rows="5"></textarea>
                             <p class="contact-error" id="contact-general-message-error" hidden></p>
                         </div>
-                        <button class="contact-submit" type="submit" disabled>Envoyer</button>
-                        <p class="contact-demo" id="contact-general-demo">Formulaire de démonstration : aucun message n'est envoyé.</p>
+                        <button class="contact-submit" type="submit" disabled>Vérifier le formulaire</button>
+                        <p class="contact-demo" id="contact-general-demo">Ce formulaire vérifie votre saisie sans la transmettre.</p>
                         <noscript><p>Activez JavaScript pour sélectionner le parcours et tester la validation.</p></noscript>
                         <p class="contact-status" id="contact-general-status" role="status" aria-live="polite" aria-atomic="true"></p>
                     </fieldset>
@@ -127,8 +127,8 @@
                             <p class="contact-error" id="contact-projet-textile-email-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-projet-textile-phone">Téléphone *</label>
-                            <input type="tel" id="contact-projet-textile-phone" name="phone" aria-describedby="contact-projet-textile-phone-error" data-required="true" autocomplete="tel">
+                            <label for="contact-projet-textile-phone">Téléphone (facultatif)</label>
+                            <input type="tel" id="contact-projet-textile-phone" name="phone" aria-describedby="contact-projet-textile-phone-error" autocomplete="tel">
                             <p class="contact-error" id="contact-projet-textile-phone-error" hidden></p>
                         </div>
                         <div class="contact-field">
@@ -137,7 +137,7 @@
                             <p class="contact-error" id="contact-projet-textile-organization-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-projet-textile-need">Type de besoin *</label>
+                            <label for="contact-projet-textile-need">Type de projet *</label>
                             <select id="contact-projet-textile-need" name="need" aria-describedby="contact-projet-textile-need-error" data-required="true">
                                 <option value="">Choisissez une option</option>
                                 <option value="T-shirts vierges">T-shirts vierges</option>
@@ -150,8 +150,13 @@
                             <p class="contact-error" id="contact-projet-textile-need-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-projet-textile-quantity">Quantité estimée *</label>
-                            <input type="number" id="contact-projet-textile-quantity" name="quantity" aria-describedby="contact-projet-textile-quantity-error" data-required="true" min="1" step="1" inputmode="numeric">
+                            <label for="contact-projet-textile-product">Produit envisagé (facultatif)</label>
+                            <input type="text" id="contact-projet-textile-product" name="product" aria-describedby="contact-projet-textile-product-error">
+                            <p class="contact-error" id="contact-projet-textile-product-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-projet-textile-quantity">Quantité estimée (facultatif)</label>
+                            <input type="number" id="contact-projet-textile-quantity" name="quantity" aria-describedby="contact-projet-textile-quantity-error" min="1" step="1" inputmode="numeric">
                             <p class="contact-error" id="contact-projet-textile-quantity-error" hidden></p>
                         </div>
                         <div class="contact-field">
@@ -160,12 +165,12 @@
                             <p class="contact-error" id="contact-projet-textile-date-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-projet-textile-description">Description du projet *</label>
+                            <label for="contact-projet-textile-description">Description du besoin *</label>
                             <textarea id="contact-projet-textile-description" name="description" aria-describedby="contact-projet-textile-description-error" data-required="true" rows="5"></textarea>
                             <p class="contact-error" id="contact-projet-textile-description-error" hidden></p>
                         </div>
-                        <button class="contact-submit" type="submit" disabled>Envoyer</button>
-                        <p class="contact-demo" id="contact-projet-textile-demo">Formulaire de démonstration : aucun message n'est envoyé.</p>
+                        <button class="contact-submit" type="submit" disabled>Vérifier le formulaire</button>
+                        <p class="contact-demo" id="contact-projet-textile-demo">Ce formulaire vérifie votre saisie sans la transmettre.</p>
                         <noscript><p>Activez JavaScript pour sélectionner le parcours et tester la validation.</p></noscript>
                         <p class="contact-status" id="contact-projet-textile-status" role="status" aria-live="polite" aria-atomic="true"></p>
                     </fieldset>
@@ -187,17 +192,17 @@
                             <p class="contact-error" id="contact-affiliation-email-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-affiliation-phone">Téléphone *</label>
-                            <input type="tel" id="contact-affiliation-phone" name="phone" aria-describedby="contact-affiliation-phone-error" data-required="true" autocomplete="tel">
+                            <label for="contact-affiliation-phone">Téléphone (facultatif)</label>
+                            <input type="tel" id="contact-affiliation-phone" name="phone" aria-describedby="contact-affiliation-phone-error" autocomplete="tel">
                             <p class="contact-error" id="contact-affiliation-phone-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-affiliation-structure">Nom de la structure ou du compte *</label>
-                            <input type="text" id="contact-affiliation-structure" name="structure" aria-describedby="contact-affiliation-structure-error" data-required="true">
+                            <label for="contact-affiliation-structure">Nom de la structure ou du compte (facultatif)</label>
+                            <input type="text" id="contact-affiliation-structure" name="structure" aria-describedby="contact-affiliation-structure-error">
                             <p class="contact-error" id="contact-affiliation-structure-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-affiliation-profile">Profil *</label>
+                            <label for="contact-affiliation-profile">Activité principale *</label>
                             <select id="contact-affiliation-profile" name="profile" aria-describedby="contact-affiliation-profile-error" data-required="true">
                                 <option value="">Choisissez une option</option>
                                 <option value="Commerce">Commerce</option>
@@ -209,8 +214,13 @@
                             <p class="contact-error" id="contact-affiliation-profile-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-affiliation-location">Ville et pays *</label>
-                            <input type="text" id="contact-affiliation-location" name="location" aria-describedby="contact-affiliation-location-error" data-required="true">
+                            <label for="contact-affiliation-channel">Canal de promotion envisagé *</label>
+                            <input type="text" id="contact-affiliation-channel" name="promotionChannel" aria-describedby="contact-affiliation-channel-error" data-required="true">
+                            <p class="contact-error" id="contact-affiliation-channel-error" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-affiliation-location">Ville et pays (facultatif)</label>
+                            <input type="text" id="contact-affiliation-location" name="location" aria-describedby="contact-affiliation-location-error">
                             <p class="contact-error" id="contact-affiliation-location-error" hidden></p>
                         </div>
                         <div class="contact-field">
@@ -224,12 +234,12 @@
                             <p class="contact-error" id="contact-affiliation-audience-error" hidden></p>
                         </div>
                         <div class="contact-field">
-                            <label for="contact-affiliation-motivation">Motivation *</label>
+                            <label for="contact-affiliation-motivation">Présentez votre activité et votre motivation *</label>
                             <textarea id="contact-affiliation-motivation" name="motivation" aria-describedby="contact-affiliation-motivation-error" data-required="true" rows="5"></textarea>
                             <p class="contact-error" id="contact-affiliation-motivation-error" hidden></p>
                         </div>
-                        <button class="contact-submit" type="submit" disabled>Envoyer</button>
-                        <p class="contact-demo" id="contact-affiliation-demo">Formulaire de démonstration : aucun message n'est envoyé.</p>
+                        <button class="contact-submit" type="submit" disabled>Vérifier le formulaire</button>
+                        <p class="contact-demo" id="contact-affiliation-demo">Ce formulaire vérifie votre saisie sans la transmettre.</p>
                         <noscript><p>Activez JavaScript pour sélectionner le parcours et tester la validation.</p></noscript>
                         <p class="contact-status" id="contact-affiliation-status" role="status" aria-live="polite" aria-atomic="true"></p>
                     </fieldset>

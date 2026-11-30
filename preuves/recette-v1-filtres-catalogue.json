@@ -1,0 +1,118 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "name": "375px · Filtres réels disponibles et options sans produit masquées",
+      "passed": true
+    },
+    {
+      "name": "375px · Messages obsolètes retirés, sans débordement",
+      "passed": true
+    },
+    {
+      "name": "375px · Catalogue initial et réinitialisation inactive",
+      "passed": true
+    },
+    {
+      "name": "375px · Mixte seul affiche les quatre produits",
+      "passed": true
+    },
+    {
+      "name": "375px · Culture & Identité seule affiche les quatre produits",
+      "passed": true
+    },
+    {
+      "name": "375px · Deux filtres cochés, quatre produits",
+      "passed": true
+    },
+    {
+      "name": "375px · Tri descending avec les deux filtres",
+      "passed": true
+    },
+    {
+      "name": "375px · Tri ascending avec les deux filtres",
+      "passed": true
+    },
+    {
+      "name": "375px · Réinitialisation décoche les deux filtres et conserve le tri",
+      "passed": true
+    },
+    {
+      "name": "768px · Filtres réels disponibles et options sans produit masquées",
+      "passed": true
+    },
+    {
+      "name": "768px · Messages obsolètes retirés, sans débordement",
+      "passed": true
+    },
+    {
+      "name": "768px · Catalogue initial et réinitialisation inactive",
+      "passed": true
+    },
+    {
+      "name": "768px · Mixte seul affiche les quatre produits",
+      "passed": true
+    },
+    {
+      "name": "768px · Culture & Identité seule affiche les quatre produits",
+      "passed": true
+    },
+    {
+      "name": "768px · Deux filtres cochés, quatre produits",
+      "passed": true
+    },
+    {
+      "name": "768px · Tri descending avec les deux filtres",
+      "passed": true
+    },
+    {
+      "name": "768px · Tri ascending avec les deux filtres",
+      "passed": true
+    },
+    {
+      "name": "768px · Réinitialisation décoche les deux filtres et conserve le tri",
+      "passed": true
+    },
+    {
+      "name": "1440px · Filtres réels disponibles et options sans produit masquées",
+      "passed": true
+    },
+    {
+      "name": "1440px · Messages obsolètes retirés, sans débordement",
+      "passed": true
+    },
+    {
+      "name": "1440px · Catalogue initial et réinitialisation inactive",
+      "passed": true
+    },
+    {
+      "name": "1440px · Mixte seul affiche les quatre produits",
+      "passed": true
+    },
+    {
+      "name": "1440px · Culture & Identité seule affiche les quatre produits",
+      "passed": true
+    },
+    {
+      "name": "1440px · Deux filtres cochés, quatre produits",
+      "passed": true
+    },
+    {
+      "name": "1440px · Tri descending avec les deux filtres",
+      "passed": true
+    },
+    {
+      "name": "1440px · Tri ascending avec les deux filtres",
+      "passed": true
+    },
+    {
+      "name": "1440px · Réinitialisation décoche les deux filtres et conserve le tri",
+      "passed": true
+    },
+    {
+      "name": "Aucune erreur console",
+      "passed": true
+    }
+  ],
+  "consoleErrors": []
+}

@@ -35,30 +35,82 @@ function renderProductPrice(product) {
     price.hidden = false;
 }
 
-function renderOptionalInformation(product) {
-    if (product.description) {
-        const description = document.getElementById("produit-description");
-        const paragraph = document.createElement("p");
-        paragraph.textContent = product.description;
-        description.append(paragraph);
-        description.hidden = false;
+function renderProductDetails(product) {
+    const description = document.getElementById("produit-description");
+    const paragraph = document.createElement("p");
+    paragraph.textContent = product.description || product.alt;
+    description.append(paragraph);
+    description.hidden = false;
+
+    const details = document.getElementById("produit-specifications");
+    const specifications = {
+        Collection: product.collection,
+        Genre: product.genres.join(", "),
+        Coupe: "Information à confirmer",
+        ...product.specifications
+    };
+    Object.entries(specifications).forEach(([label, value]) => {
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const detail = document.createElement("dd");
+        detail.textContent = value;
+        details.append(term, detail);
+    });
+    document.getElementById("produit-details").hidden = false;
+}
+
+function initializeProductOptions(product) {
+    const options = document.getElementById("produit-options");
+    const sizes = document.getElementById("produit-size-options");
+    const sizeError = document.getElementById("produit-size-error");
+    const quantity = document.getElementById("produit-quantity");
+    const quantityError = document.getElementById("produit-quantity-error");
+    const button = options.querySelector("button");
+    quantity.max = AfroCart.maxQuantity;
+    product.variants.forEach(({ size }) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        const text = document.createElement("span");
+        input.type = "radio";
+        input.name = "produit-size";
+        input.value = size;
+        input.required = true;
+        input.setAttribute("aria-describedby", sizeError.id);
+        text.textContent = size;
+        label.append(input, text);
+        sizes.append(label);
+    });
+
+    function clearError(field, error) {
+        field.removeAttribute("aria-invalid");
+        error.hidden = true;
+        options.querySelector(".cart-add-feedback")?.remove();
     }
-    // Aucune caractéristique ou variante n’est déduite d’une photographie.
-    if (product.specifications && Object.keys(product.specifications).length) {
-        const section = document.getElementById("produit-specifications");
-        const title = document.createElement("h2");
-        title.textContent = "Caractéristiques";
-        const list = document.createElement("dl");
-        Object.entries(product.specifications).forEach(([label, value]) => {
-            const term = document.createElement("dt");
-            term.textContent = label;
-            const detail = document.createElement("dd");
-            detail.textContent = value;
-            list.append(term, detail);
-        });
-        section.append(title, list);
-        section.hidden = false;
-    }
+
+    sizes.addEventListener("change", () => clearError(sizes.querySelector("input"), sizeError));
+    quantity.addEventListener("input", () => clearError(quantity, quantityError));
+    button.addEventListener("click", () => {
+        const size = sizes.querySelector("input:checked");
+        if (!size) {
+            sizeError.textContent = "Choisissez une taille avant d’ajouter le produit.";
+            sizeError.hidden = false;
+            const first = sizes.querySelector("input");
+            first.setAttribute("aria-invalid", "true");
+            first.focus();
+            AfroCart.announce(sizeError.textContent);
+            return;
+        }
+        if (!quantity.validity.valid) {
+            quantityError.textContent = `Indiquez une quantité entière de 1 à ${AfroCart.maxQuantity}.`;
+            quantityError.hidden = false;
+            quantity.setAttribute("aria-invalid", "true");
+            quantity.focus();
+            AfroCart.announce(quantityError.textContent);
+            return;
+        }
+        AfroCart.add(product.id, size.value, quantity.valueAsNumber, button);
+    });
+    options.hidden = false;
 }
 
 function renderRelatedProducts(product) {
@@ -89,15 +141,8 @@ if (selectedProduct) {
     gallery.append(createProductVisual(selectedProduct, "produit-main-image"));
     gallery.hidden = false;
     renderProductPrice(selectedProduct);
-    renderOptionalInformation(selectedProduct);
-    productNotice.textContent = "Panier et commande de démonstration : aucune transaction. Paiement prévu en V2.";
-    const addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.className = "btn btn-dark produit-add";
-    addButton.textContent = "Ajouter au panier";
-    addButton.setAttribute("aria-describedby", "produit-notice");
-    addButton.addEventListener("click", () => AfroCart.add(selectedProduct.id));
-    productNotice.after(addButton);
+    renderProductDetails(selectedProduct);
+    initializeProductOptions(selectedProduct);
     renderRelatedProducts(selectedProduct);
 } else {
     const unavailable = productId === "monument-dkr";
@@ -110,5 +155,7 @@ if (selectedProduct) {
     document.title = `${stateTitle} | Afro T-Shirt`;
     document.querySelector('meta[name="description"]').content = stateMessage;
     productNotice.textContent = stateMessage;
+    productNotice.hidden = false;
+    document.querySelector(".produit-add").remove();
     document.querySelector(".produit-layout").classList.add("produit-layout-empty");
 }

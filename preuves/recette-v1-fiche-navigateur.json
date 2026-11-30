@@ -1,0 +1,58 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "name": "Catalogue 375px · quatre cartes à 45 €, sans taille ni mention de simulation",
+      "passed": true
+    },
+    {
+      "name": "Fiche 375px · CTA clavier, colonnes et contenu",
+      "passed": true
+    },
+    {
+      "name": "Catalogue 768px · quatre cartes à 45 €, sans taille ni mention de simulation",
+      "passed": true
+    },
+    {
+      "name": "Fiche 768px · CTA clavier, colonnes et contenu",
+      "passed": true
+    },
+    {
+      "name": "Catalogue 1440px · quatre cartes à 45 €, sans taille ni mention de simulation",
+      "passed": true
+    },
+    {
+      "name": "Fiche 1440px · CTA clavier, colonnes et contenu",
+      "passed": true
+    },
+    {
+      "name": "Erreur sans taille, focus clavier visible",
+      "passed": true
+    },
+    {
+      "name": "Flèche droite sélectionne S et masque l’erreur",
+      "passed": true
+    },
+    {
+      "name": "Tabulation vers la quantité",
+      "passed": true
+    },
+    {
+      "name": "Trois unités en S ajoutées depuis la fiche au clavier",
+      "passed": true
+    },
+    {
+      "name": "Lien Voir mon panier accessible au clavier",
+      "passed": true
+    },
+    {
+      "name": "Panier · variante, quantité et total après navigation",
+      "passed": true
+    },
+    {
+      "name": "Aucune erreur console relevée",
+      "passed": true
+    }
+  ],
+  "consoleErrors": []
+}
