@@ -2180,6 +2180,7 @@ textarea {
         transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
     }
 
+    .how-it-works .how-it-works-action a.btn-dark[href],
     .final-cta-buttons a.btn[href]:not([aria-disabled="true"]),
     a.rejoindre-button[href]:not(.rejoindre-button-outline, .rejoindre-button-dark, [aria-disabled="true"]) {
         transition-duration: 250ms;
@@ -2218,8 +2219,14 @@ textarea {
 
 /* Points d’entrée de la V1 */
 .how-it-works-action {
-    margin-top: 28px;
+    margin-top: 88px;
     text-align: center;
+}
+
+:where(.how-it-works .how-it-works-action) .btn-dark {
+    background-color: transparent;
+    border: 1.5px solid #fff;
+    color: #fff;
 }
 
 .about-hero .btn {
